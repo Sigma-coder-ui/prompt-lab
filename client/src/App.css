@@ -1,0 +1,128 @@
+:root {
+  --paper: #eef1f4;
+  --panel: #ffffff;
+  --ink: #1b2733;
+  --muted: #5b6b7a;
+  --line: #d3dae1;
+  --a: #2f5d8a;
+  --b: #b8690a;
+  --danger: #b3261e;
+  --ok: #1d6b3f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+h1, h2, h3 { font-family: 'Bricolage Grotesque', system-ui, sans-serif; margin: 0; }
+
+.page { max-width: 1200px; margin: 0 auto; padding: 32px 20px 60px; }
+
+.top { margin-bottom: 24px; }
+.top h1 { font-size: 2.4rem; letter-spacing: -0.02em; }
+.top p { margin: 6px 0 0; color: var(--muted); max-width: 60ch; }
+
+.layout { display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start; }
+
+.bench, .library {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 14px; }
+
+textarea, input, select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+textarea { resize: vertical; }
+
+:focus-visible { outline: 3px solid #7aa7d6; outline-offset: 1px; }
+
+input[type='range'] { padding: 0; border: none; }
+
+.settings { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hint { color: var(--muted); font-size: 0.85rem; font-weight: 400; margin: 2px 0 12px; display: block; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.slot.a textarea { border-left: 4px solid var(--a); }
+.slot.b textarea { border-left: 4px solid var(--b); }
+.slot.a { color: var(--a); }
+.slot.b { color: var(--b); }
+
+.actions { margin: 4px 0 8px; }
+
+button {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+button:hover { background: #f3f6f8; }
+button:disabled { opacity: 0.6; cursor: wait; }
+button.primary { background: var(--ink); color: #fff; border-color: var(--ink); padding: 11px 20px; }
+button.primary:hover { background: #2b3b4b; }
+button.danger { color: var(--danger); }
+
+.msg { margin: 10px 0; font-size: 0.92rem; }
+.msg.error { color: var(--danger); }
+.msg.ok { color: var(--ok); }
+
+.results { margin-top: 18px; }
+.result { border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: #fafbfc; min-width: 0; }
+.result.a { border-top: 4px solid var(--a); }
+.result.b { border-top: 4px solid var(--b); }
+.result h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.time { font-family: 'Instrument Sans', sans-serif; font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 6px; }
+pre { white-space: pre-wrap; word-wrap: break-word; margin: 0; font-family: inherit; font-size: 0.93rem; }
+details { margin-top: 12px; font-size: 0.85rem; color: var(--muted); }
+details pre { margin-top: 8px; padding: 10px; background: #eef1f4; border-radius: 6px; }
+summary { cursor: pointer; }
+
+.library h2 { font-size: 1.2rem; margin-bottom: 12px; }
+.save-row { margin-bottom: 14px; }
+.save-buttons { display: flex; gap: 8px; margin-top: 8px; }
+.library ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.library li { border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+.library li p {
+  margin: 6px 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tag { margin-left: 8px; font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; }
+.item-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.item-actions button { padding: 4px 8px; font-size: 0.8rem; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .pair, .settings { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
